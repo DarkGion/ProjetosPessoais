@@ -1,0 +1,467 @@
+/* --- RESET E ESTILOS BÁSICOS --- */
+:root {
+  --bg-color-dark: #121418;
+  --bg-color-light: #1a1e24;
+  --text-color: #ffffff;
+  --text-muted: #a0aab5;
+  --accent-orange: #f99e1a; /* Overwatch Orange */
+  --accent-blue: #00aeff; /* Overwatch Blue */
+  --border-color: #31373e;
+  --correct-green: #2ecc71;
+  --correct-green-bg: rgba(46, 204, 113, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color-dark);
+  color: var(--text-color);
+  font-family:
+    "Oswald", sans-serif; /* Usando Oswald para títulos e elementos de UI */
+  overflow-x: hidden;
+  height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-transform: uppercase;
+}
+
+/* --- CONTAINER PRINCIPAL (LAYOUT GRID) --- */
+.game-container {
+  display: grid;
+  grid-template-columns: 200px 1fr 0px; /* Esquerda, Centro, Direita */
+  height: 100vh;
+}
+
+/* --- BARRA LATERAL ESQUERDA --- */
+.sidebar-left {
+  background-color: var(--bg-color-light);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.sidebar-left .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 30px 20px;
+  font-size: 1.5rem;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+}
+
+.sidebar-left .logo img {
+  height: 30px;
+}
+
+.sidebar-left ul {
+  list-style: none;
+  flex-grow: 1;
+}
+
+.sidebar-left ul li {
+  padding: 15px 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 700;
+}
+
+.sidebar-left ul li i {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-left ul li:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.sidebar-left ul li.active {
+  background-color: var(--bg-color-dark);
+  color: white;
+  border-left: 4px solid var(--accent-orange);
+  padding-left: 16px; /* Ajuste para compensar a borda */
+}
+
+.footer-buttons {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-buttons button {
+  background-color: var(--bg-color-dark);
+  border: 1px solid var(--border-color);
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+}
+
+.footer-buttons button:hover {
+  border-color: var(--accent-orange);
+}
+
+.login-btn {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+/* --- CONTEÚDO PRINCIPAL (Classic Mode) --- */
+.main-content {
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(18, 20, 24, 0.589),
+      rgba(18, 20, 24, 0.897)
+    ),
+    url(../images/hanamuraImage.png); /* Fundo Hanamura */
+  background-size: cover;
+  background-position: center;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.game-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: "Big Shoulders Display", sans-serif;
+}
+
+.game-stats {
+  display: flex;
+  gap: 30px;
+  color: var(--text-muted);
+}
+
+.game-stats span strong {
+  color: white;
+}
+
+/* Área Central - Imagem do Herói */
+.game-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  flex-grow: 1;
+}
+
+.hero-image-container {
+  width: 80%;
+  max-width: 900px;
+  height: 400px;
+  border: 2px solid var(--accent-orange);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero-full-body {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.hero-guess-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-guess-overlay h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+}
+
+.correct-guess {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: white;
+  text-transform: uppercase;
+}
+
+.correct-guess i {
+  color: var(--correct-green);
+  font-size: 1.5rem;
+  vertical-align: middle;
+}
+
+.status-msg.correct-msg {
+  color: var(--correct-green);
+  margin-top: 5px;
+}
+
+/* Grelha de Atributos (Correct Cards) */
+.attributes-grid {
+  width: 90%;
+  max-width: 1000px;
+  margin-top: -15px; /* Puxar para cima da imagem */
+}
+
+.attributes-grid h3 {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+}
+
+.attribute-cards {
+  display: grid;
+  grid-template-columns: repeat(7, 3fr);
+  gap: 15px;
+}
+
+.attr-card {
+  background-color: var(--bg-color-light);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0; /* Começa invisível */
+  animation: slideInReveal 0.5s ease-out forwards ;
+}
+
+@keyframes slideInReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) rotateX(-30deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+/* 2. Definir os atrasos (Delays) para cada coluna */
+/* Isso faz com que o 1º card apareça, depois o 2º, e assim por diante */
+
+.attr-card:nth-child(1) { animation-delay: 2s; }
+.attr-card:nth-child(2) { animation-delay: 0.1s; }
+.attr-card:nth-child(3) { animation-delay: 0.4s; }
+.attr-card:nth-child(4) { animation-delay: 0.7s; }
+.attr-card:nth-child(5) { animation-delay: 1s; }
+.attr-card:nth-child(6) { animation-delay: 1.3s; }
+.attr-card:nth-child(7) { animation-delay: 1.6s; }
+
+
+
+.attr-card.correct {
+  border-color: var(--correct-green);
+  background-color: var(--correct-green-bg);
+}
+
+.attr-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.attr-icon {
+  height: 60px;
+  font-size: 2rem;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.region-flag img {
+  height: 60px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.hero-portrait img {
+  height: 60px;
+  border-radius: 4px;
+  margin-bottom: -10px;
+}
+
+.attr-value {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  min-height: 2em; /* Garantir que nomes longos não quebrem o layout */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.matches-status {
+  color: var(--correct-green);
+  font-size: 0.8rem;
+}
+
+/* Seção de Input e Histórico */
+.guesses-section {
+  width: 60%;
+  max-width: 600px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.guesses-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.guess-input {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--bg-color-light);
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  color: white;
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.guess-history {
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.history-item.correct strong {
+  color: var(--correct-green);
+}
+
+.daily-challenge h4,
+.high-scores h4 {
+  border-bottom: 2px solid var(--accent-orange);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.high-scores .score-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#sugestion-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-sugestion {
+  border: 2px solid var(--accent-orange);
+  background-color: var(--bg-color-light);
+  border-radius: 8px;
+  margin-bottom: 5px;
+  width: 150px;
+  height: 50px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.hero-sugestion:hover {
+  background-color: var(--border-color);
+}
+
+/* Container pai */
+.attribute-cards {
+  display: flex;
+  flex-direction: column; /* Coloca uma tentativa embaixo da outra */
+  gap: 20px;
+  width: 100%;
+}
+
+/* Cada tentativa agora é uma linha horizontal de cards */
+.attempt-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 colunas para os 7 atributos */
+  gap: 10px;
+  perspective: 1000px;
+}
+
+/* Estilo para quando estiver errado */
+.attr-card.incorrect {
+  background-color: rgba(255, 77, 77, 0.1);
+  border: 2px solid #ff4d4d;
+}
+
+/* Estilo para quando estiver certo */
+.attr-card.correct {
+  background-color: var(--correct-green-bg);
+  border: 2px solid var(--correct-green);
+}
+
+.hero-sugestion.suggestion-none {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: normal;
+  text-align: center;
+  padding: 5px;
+}
+
+/* Classe de animação suave */
+.fade-in-smooth {
+    animation: fadeInSlide 2s ease-out forwards;
+}
+
+@keyframes fadeInSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(10px); /* Começa um pouco abaixo */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* Termina na posição original */
+    }
+}
+
+/* Garanta que as divs comecem invisíveis para a animação funcionar */
+#correct-hero, #correct-msg {
+    opacity: 0; 
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overwatchdle - Guess the Overwatch Hero (Classic Mode)</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  </head>
+  <body>
+    <div class="game-container">
+      <!-- Barra lateral -->
+      <nav class="sidebar-left">
+        <div class="logo">
+          <img src="../images/icon.png" alt="Overwatch Logo" />
+          OVERWATCHDLE
+        </div>
+
+        <ul>
+          <li class="active"><i class="fas fa-bullseye"></i> CLASSIC</li>
+          <li style="display: none"><i class="fas fa-magic"></i> ABILITY</li>
+          <li style="display: none"><i class="fas fa-quote-right"></i> QUOTE</li>
+          <li style="display: none"><i class="fas fa-gun"></i> WEAPON</li>
+          <li style="display: none"><i class="fas fa-star"></i> ULTIMATE</li>
+        </ul>
+
+        <div class="footer-buttons">
+          <button class="settings-btn" style="display: none">
+            <i class="fas fa-cog"></i> SETTINGS
+          </button>
+          <button class="login-btn">
+            <i class="fas fa-sign-in-alt"></i> LOGIN
+          </button>
+        </div>
+      </nav>
+
+      <main class="main-content">
+        <header class="game-header">
+          <h1>Classic Mode: Guess the Hero</h1>
+        </header>
+
+        <section class="game-area">
+          <div class="hero-image-container">
+            <img
+              src="../images/silhoueteTracer.png"
+              alt="Mercy Full Portrait"
+              class="hero-full-body"
+            />
+            <div class="hero-guess-overlay">
+              <h2>Quem é o herói?</h2>
+              <div id="correct-hero" style="display: block;" class="correct-guess">
+                
+              </div>
+              <p id="correct-msg" style="display: none;" class="correct-guess"></p>
+            </div>
+          </div>
+          <!-- Barra de palpites -->
+          <div class="guesses-section">
+            <h3>GUESSES</h3>
+            <input
+              id="input-name"
+              type="text"
+              placeholder="TYPE HERO NAME..."
+              class="guess-input"
+              autocomplete="off"
+            />
+            <div id="sugestion-section"></div>
+          </div>
+
+          <div class="attributes-grid">
+            <div class="attribute-cards">
+              
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+
+  <script type="module" src="../javascript/scripts.js"></script>
+</html>
